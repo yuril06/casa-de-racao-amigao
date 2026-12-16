@@ -24,11 +24,12 @@
     palco.append(b); return b;
   });
   /* bicho, figuras e cor da tela acompanham o produto */
-  const CORES = { cachorro: '#ff7a21', gato: '#ff9db7', passaro: '#74cdf5', coelho: '#a4da6c' };
-  function cena(b) {
-    document.body.dataset.cena = b;
-    $('meta[name=theme-color]').content = CORES[b];
-    $$('.bicho, .figs').forEach(e => { const on = e.dataset.bicho === b; e.classList.toggle('ativo', on); e.setAttribute('aria-hidden', !on || e.matches('.figs')); });
+  const CORES = { cachorro: '#a5550c', gato: '#e2b274', passaro: '#fadfb5', coelho: '#2d1c0b' };
+  const ESPECIE = { corgi: 'cachorro', rott: 'cachorro', empe: 'gato', periquito: 'passaro', calopsita: 'passaro', lop: 'coelho' };
+  function cena(b, c) {
+    document.body.dataset.cena = c;
+    $('meta[name=theme-color]').content = CORES[c];
+    $$('.bicho, .figs').forEach(e => { const on = e.dataset.bicho ? e.dataset.bicho === b : e.dataset.cena === (ESPECIE[b] || b); e.classList.toggle('ativo', on); e.setAttribute('aria-hidden', !on || e.matches('.figs')); });
   }
   let pos = 0, alvo = 0, quadro = 0, relogio = 0, atual = -1, arrastou = false, rodaParada = calmo;
   const volta = v => ((v % n) + n + n / 2) % n - n / 2;
@@ -47,7 +48,7 @@
     const a = ((Math.round(pos) % n) + n) % n;
     if (a !== atual) {
       atual = a; const p = capa[a];
-      cena(p.bicho);
+      cena(p.bicho, p.cena);
       $('#roda-nome').textContent = p.nome.replace(/ (kg|g)$/, '\u00a0$1'); $('#roda-chamada').textContent = p.chamada;
       ligaZap($('#roda-pedir'), `Oi, Amigão! Quero pedir: ${p.nome}. Tem na loja?`);
       itens.forEach((b, i) => i === a ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
@@ -110,10 +111,6 @@
       if (k < 1) animTotal = requestAnimationFrame(q);
     })(t0);
   }
-  /* as bolhas sobem uma vez a cada escolha */
-  const bol = $('.bolhas', calc);
-  function bolhas() { bol.classList.remove('sobe'); requestAnimationFrame(() => requestAnimationFrame(() => bol.classList.add('sobe'))); }
-  new IntersectionObserver(e => { if (e[0].isIntersecting) bolhas(); }, { threshold: .5 }).observe($('#tina'));
   function soma() {
     const porte = +calc.elements.porte.value, h = calc.elements.h.value, lista = [];
     let v = 0, apartir = false;
@@ -126,13 +123,12 @@
     contaAte(v);
     $$('.molhado', calc).forEach(m => {
       const on = +m.dataset.p === porte;
-      if (on && !m.classList.contains('ativo')) m.classList.add('sacode'); else if (!on) m.classList.remove('sacode');
+
       m.classList.toggle('ativo', on);
       m.setAttribute('aria-hidden', !on);
     });
     ['tosa', 'higienica', 'subpelo', 'dental'].forEach(k => $(`.s-${k}`, calc).classList.toggle('tem', $(`[value=${k}]`, calc).checked));
     $('.s-hidra', calc).classList.toggle('tem', !!h);
-    bolhas();
     $('#total-rotulo').textContent = apartir ? 'Total a partir de' : 'Total';
     $('#total-nota').textContent = !lista.length ? 'Marque pelo menos um serviço.' : apartir ? 'Depende do tamanho do pelo. A loja confirma o valor.' : 'O valor final é confirmado na loja.';
     ligaZap($('#agendar'), lista.length

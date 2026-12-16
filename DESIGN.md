@@ -1,33 +1,34 @@
 # DESIGN.md: Casa de Ração Amigão
 
 ## Ideia
-O site é um **álbum de figurinhas**. Bichos, embalagens e ilustrações são adesivos com borda branca, colados em campos de cor chapada. Na capa, o produto que gira troca o bicho e a cor da tela inteira.
+O site sai da **logo**: o marrom do beagle, o café do contorno, o creme da plaquinha e a letra serifada do "AMIGÃO". A plaquinha vira a etiqueta das fotos. Na capa, o produto que gira troca o bicho e o campo de cor.
 
-## Cores
+## Cores (tiradas da logo)
 | Token | Valor | Uso |
 | --- | --- | --- |
-| `--tinta` | `#2b1409` | todo texto, todo botão principal, contorno das ilustrações |
-| `--branco` | `#ffffff` | fundo neutro, borda dos adesivos, painéis |
-| `--laranja` / `-2` / `-3` | `#ff7a21` `#f4630a` `#ffa257` | cachorro, marca, rodapé |
-| `--rosa` / `-2` / `-3` | `#ff9db7` `#f97f9f` `#ffc3d2` | gato |
-| `--azul` / `-2` / `-3` | `#74cdf5` `#48b5e8` `#aee3fb` | passarinho, banho |
-| `--verde` / `-2` / `-3` | `#a4da6c` `#82c544` `#c9eca2` | coelho, localização |
-| `--amarelo` | `#ffcb3d` | preços, destaque |
-| `--lilas` | `#cdb9ff` | só na linha Hydra, cor da embalagem |
+| `--cafe` / `-2` / `-3` | `#2d1c0b` `#1f1206` `#4a2f17` | texto, botão, tabela de preços, rodapé |
+| `--caramelo` / `-2` / `-3` | `#a5550c` `#8a450a` `#bb6a1d` | marca, capa, localização |
+| `--areia` / `-2` / `-3` | `#e2b274` `#d49f5c` `#ecc794` | capa, pacote especial |
+| `--creme` / `-2` / `-3` | `#fadfb5` `#f1cd97` `#fdf3e2` | banho, Hydra, cartões, botão sobre fundo escuro |
+| `--branco` | `#ffffff` | fundo neutro |
 
-Cor de bicho é fixa: cachorro é sempre laranja, gato sempre rosa, e assim por diante. Texto é sempre `--tinta` sobre cor; nunca branco sobre cor clara.
+Nenhuma cor fora dessa família na interface. A cor viva vem das fotos e das embalagens. Sobre café e caramelo o texto é creme claro e o botão é creme (classe `.escuro`); no resto, texto e botão café.
 
 ## Tipo
-- **Títulos:** Bagel Fat One, 400, entrelinha 0.95, até duas linhas.
-- **Texto:** Roundo 500 (600 em ênfase), mínimo 14px, corpo 17 a 19px.
+- **Títulos:** Bitter 800, espaçamento -0.015em, até duas linhas.
+- **Texto:** Figtree 500 (600 e 700 em ênfase), mínimo 14px, corpo 17 a 19px.
 
 ## Forma
-- Painel: raio 32px. Botão: pílula. Nada de sombra, degradê, vidro ou linha fina.
-- Adesivo de foto: borda branca já na imagem. Adesivo desenhado: contorno `--tinta` de 3.5 em 100, borda branca por `drop-shadow` sem desfoque.
-- Adesivo fica levemente torto (até 14 graus) e pode sair do painel. Nunca cobre texto nem botão.
+- Foto e cartão: raio 14px. Botão: raio 10px. Plaquinha: raio 18px com contorno café de 3px, só sobre foto.
+- Sem sombra, degradê, borda branca de adesivo, onda ou picote.
+- Ilustração de item de pet: contorno café, preenchida só com as cores acima. Acompanha, nunca domina.
+
+## Fotos
+- Fotos inteiras em `img/fotos`, bichos recortados em `img/bichos`. Um bicho diferente para cada produto da capa.
+- Toda foto do Wikimedia Commons tem crédito no rodapé.
 
 ## Movimento
-- Entrada com `cubic-bezier(.22,1,.36,1)`; troca de bicho em 600ms. Só `transform` e `opacity` (a cor de fundo da capa é a exceção).
+- Entrada com `cubic-bezier(.22,1,.36,1)`; troca de bicho em 750ms. Só `transform` e `opacity` (a cor de fundo da capa é a exceção).
 - Todo carrossel automático tem botão de pausa. `prefers-reduced-motion` desliga tudo.
 
 ## Voz
