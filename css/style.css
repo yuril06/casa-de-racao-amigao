@@ -80,13 +80,15 @@ ul { list-style: none; }
 /* ---------- capa ---------- */
 .capa { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--vao) clamp(2rem, 4vw, 4rem); align-items: stretch; padding: clamp(1.5rem, 3vw, 3rem) var(--margem) clamp(2rem, 4vw, 4rem); min-height: min(calc(100svh - 84px), 880px); background: var(--caramelo); }
 .capa-texto { align-self: center; display: grid; gap: 1.75rem; justify-items: start; }
-.capa h1 { font-size: clamp(2.5rem, 4.2vw, 4.6rem); line-height: 1.04; }
+.capa h1 { font-size: clamp(2.75rem, 5vw, 5.4rem); line-height: 1; }
 .capa h1 span { display: block; }
 .capa-texto p { max-width: 34ch; font-size: clamp(1.0625rem, .95rem + .4vw, 1.3rem); line-height: 1.45; }
 .capa-botoes { display: flex; flex-wrap: wrap; gap: .6rem; }
 .capa .botao.branco { background: var(--cafe); color: var(--creme-3); }
 .capa .botao.branco:hover { background: var(--caramelo-2); }
-.vitrine { display: flex; flex-direction: column; min-height: 520px; background: var(--creme-3); border-radius: var(--raio); overflow: hidden; }
+.vitrine-caixa { --sobe: clamp(140px, 12.5vw, 200px); position: relative; display: flex; flex-direction: column; padding-top: var(--sobe); }
+.espia { position: absolute; z-index: 5; left: 7%; bottom: calc(100% - var(--sobe) - 10px); width: clamp(210px, 19.5vw, 310px); pointer-events: none; }
+.vitrine { flex: 1; display: flex; flex-direction: column; min-height: 520px; background: var(--creme-3); border-radius: var(--raio); overflow: hidden; }
 .palco { position: relative; flex: 1; min-height: 0; }
 .roda-palco { position: absolute; left: 0; right: 0; bottom: 7%; height: 64%; z-index: 4; user-select: none; pointer-events: none; }
 .roda-item { position: absolute; left: 50%; bottom: 0; height: 100%; aspect-ratio: 4 / 5; transform: translateX(-50%); transform-origin: 50% 100%; opacity: 0; will-change: transform; pointer-events: auto; touch-action: pan-y; cursor: grab; }
@@ -207,6 +209,7 @@ ul { list-style: none; }
 .pacotes { padding: var(--secao) var(--margem); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--vao) clamp(2rem, 4vw, 4rem); align-items: center; }
 .pacotes-texto { display: grid; gap: 1.1rem; }
 .pacotes-texto p { max-width: 40ch; }
+.pacotes-gato { height: clamp(220px, 20vw, 300px); width: auto; margin-top: 1rem; }
 .cartelas { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 1.75rem); }
 .cartela { border-radius: var(--raio); padding: clamp(1.35rem, 2.2vw, 2.1rem); display: flex; flex-direction: column; gap: 1.4rem; }
 .cartela.clara { background: var(--creme); }
@@ -239,7 +242,8 @@ ul { list-style: none; }
 .onde address a { text-underline-offset: .2em; text-decoration-thickness: 2px; }
 .onde address a:hover { text-decoration-thickness: 4px; }
 .onde-botoes { display: flex; flex-wrap: wrap; gap: .6rem; }
-.mapa-caixa { position: relative; }
+.mapa-caixa { position: relative; padding-top: clamp(150px, 15vw, 210px); }
+.corgi { position: absolute; z-index: 2; top: 0; right: 10%; height: calc(clamp(150px, 15vw, 210px) + 14px); width: auto; }
 .mapa { position: relative; height: clamp(340px, 32vw, 460px); border-radius: var(--raio); overflow: hidden; background: #fff; }
 .mapa iframe { width: 100%; height: 100%; border: 0; display: block; }
 
@@ -269,7 +273,6 @@ ul { list-style: none; }
   .precos-cabeca p { margin: 0; max-width: 56ch; }
   .folha { grid-template-columns: 1fr 1fr; }
   .pacotes { grid-template-columns: 1fr; }
-  .pacotes { grid-template-columns: 1fr; }
   .falta { grid-template-columns: auto 1fr; }
   .falta input, .falta .botao { grid-column: 1 / -1; }
 }
@@ -284,10 +287,13 @@ ul { list-style: none; }
   .aberto .menu { visibility: visible; opacity: 1; transform: none; }
 
   .capa { grid-template-columns: 1fr; min-height: 0; padding-top: 1.75rem; }
-  .capa h1 { font-size: min(9.1vw, 4.5rem); }
+  .capa h1 { font-size: min(12vw, 4.5rem); }
   .capa-botoes { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
   .capa-botoes .botao { padding-inline: .8rem; }
   .vitrine { min-height: 470px; }
+  .vitrine-caixa { --sobe: 120px; margin-top: .5rem; }
+  .espia { width: 180px; }
+  .pacotes-gato { height: 190px; margin-top: 0; }
   .rodape-grade { grid-template-columns: 1fr 1fr; }
   .rodape-marca { grid-column: 1 / -1; }
   .roda-info { display: grid; grid-template-columns: 1fr auto; gap: .7rem 1rem; }
@@ -318,6 +324,7 @@ ul { list-style: none; }
   }
 
 @media (max-width: 359px) {
+  .capa-botoes { grid-template-columns: 1fr; }
   .topo-zap .zap { display: none; }
   .topo .botao { padding-inline: 1rem; }
   .hidra { grid-template-columns: 1fr; }
