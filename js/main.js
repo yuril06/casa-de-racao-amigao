@@ -23,14 +23,6 @@
     b.addEventListener('click', () => { if (!arrastou) { pararRoda(); irPara(i); } });
     palco.append(b); return b;
   });
-  /* bicho, figuras e cor da tela acompanham o produto */
-  const CORES = { cachorro: '#a5550c', gato: '#e2b274', passaro: '#fadfb5', coelho: '#2d1c0b' };
-  const ESPECIE = { corgi: 'cachorro', rott: 'cachorro', empe: 'gato', periquito: 'passaro', calopsita: 'passaro', lop: 'coelho' };
-  function cena(b, c) {
-    document.body.dataset.cena = c;
-    $('meta[name=theme-color]').content = CORES[c];
-    $$('.bicho, .figs').forEach(e => { const on = e.dataset.bicho ? e.dataset.bicho === b : e.dataset.cena === (ESPECIE[b] || b); e.classList.toggle('ativo', on); e.setAttribute('aria-hidden', !on || e.matches('.figs')); });
-  }
   let pos = 0, alvo = 0, quadro = 0, relogio = 0, atual = -1, arrastou = false, rodaParada = calmo;
   const volta = v => ((v % n) + n + n / 2) % n - n / 2;
   const largPasso = () => Math.max(palco.clientWidth * 0.15, palco.clientHeight * 0.72);
@@ -48,7 +40,6 @@
     const a = ((Math.round(pos) % n) + n) % n;
     if (a !== atual) {
       atual = a; const p = capa[a];
-      cena(p.bicho, p.cena);
       $('#roda-nome').textContent = p.nome.replace(/ (kg|g)$/, '\u00a0$1'); $('#roda-chamada').textContent = p.chamada;
       ligaZap($('#roda-pedir'), `Oi, Amigão! Quero pedir: ${p.nome}. Tem na loja?`);
       itens.forEach((b, i) => i === a ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
@@ -113,22 +104,16 @@
   }
   function soma() {
     const porte = +calc.elements.porte.value, h = calc.elements.h.value, lista = [];
-    let v = 0, apartir = false;
+    let v = 0, apartir = false; const linhas = [];
     $$('[name=s]', calc).forEach(c => {
       const s = SERV[c.value], de = s.apartir && s.apartir[porte];
       c.parentElement.querySelector('b').textContent = `${de ? 'a partir de ' : ''}${real(s.v[porte])}`;
-      if (c.checked) { v += s.v[porte]; if (de) apartir = true; lista.push(s.nome); }
+      if (c.checked) { v += s.v[porte]; if (de) apartir = true; lista.push(s.nome); linhas.push([s.nome[0].toUpperCase() + s.nome.slice(1), `${de ? 'a partir de ' : ''}${real(s.v[porte])}`]); }
     });
-    if (h) { v += HIDRA[h]; lista.push(`hidratação ${h}`); }
+    if (h) { v += HIDRA[h]; lista.push(`hidratação ${h}`); linhas.push([`Hidratação ${h}`, real(HIDRA[h])]); }
     contaAte(v);
-    $$('.molhado', calc).forEach(m => {
-      const on = +m.dataset.p === porte;
-
-      m.classList.toggle('ativo', on);
-      m.setAttribute('aria-hidden', !on);
-    });
-    ['tosa', 'higienica', 'subpelo', 'dental'].forEach(k => $(`.s-${k}`, calc).classList.toggle('tem', $(`[value=${k}]`, calc).checked));
-    $('.s-hidra', calc).classList.toggle('tem', !!h);
+    $('#comanda-porte').textContent = `Cachorro de porte ${PORTES[porte]}`;
+    $('#comanda-itens').innerHTML = linhas.length ? linhas.map(([n, p]) => `<li><span>${n}</span><b>${p}</b></li>`).join('') : '<li>Nenhum serviço marcado</li>';
     $('#total-rotulo').textContent = apartir ? 'Total a partir de' : 'Total';
     $('#total-nota').textContent = !lista.length ? 'Marque pelo menos um serviço.' : apartir ? 'Depende do tamanho do pelo. A loja confirma o valor.' : 'O valor final é confirmado na loja.';
     ligaZap($('#agendar'), lista.length
@@ -221,23 +206,7 @@
     alvos.forEach(a => io.observe(a));
   }
 
-  /* topo: cor da cena na capa, branco depois */
+  /* topo: caramelo na capa, branco depois */
   new IntersectionObserver(e => document.body.classList.toggle('desceu', !e[0].isIntersecting), { rootMargin: '-90px 0px 0px' }).observe($('.capa'));
 
-  /* figurinhas da capa: arraste com o mouse ou toque para girar (só enfeite) */
-  $$('.figs .fig').forEach(f => {
-    let sx, sy, bx = 0, by = 0;
-    f.addEventListener('pointerdown', e => {
-      f.classList.remove('gira'); requestAnimationFrame(() => f.classList.add('gira'));
-      if (e.pointerType !== 'mouse') return;
-      e.preventDefault();
-      sx = e.clientX - bx; sy = e.clientY - by; f.setPointerCapture(e.pointerId); f.classList.add('pega');
-    });
-    f.addEventListener('pointermove', e => {
-      if (!f.classList.contains('pega')) return;
-      bx = e.clientX - sx; by = e.clientY - sy;
-      f.style.setProperty('--px', `${bx}px`); f.style.setProperty('--py', `${by}px`);
-    });
-    ['pointerup', 'pointercancel'].forEach(n => f.addEventListener(n, () => f.classList.remove('pega')));
-  });
 })();

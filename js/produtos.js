@@ -48,15 +48,14 @@ window.CATALOGO = [
   ]}
 ];
 
-/* Os produtos que giram na capa. "bicho" escolhe a foto (img/bichos);
-   "cena" escolhe a cor da tela: cachorro, gato, passaro ou coelho. */
+/* Os produtos que giram na vitrine do topo. */
 window.CAPA = [
-  { nome: 'Ração Pedigree Adulto 20 kg', chamada: 'Ração para cães de todo porte', foto: 'pedigree20', bicho: 'cachorro', cena: 'cachorro' },
-  { nome: 'Dentastix', chamada: 'Petiscos, bifinhos e biscoitos', foto: 'dentastix', bicho: 'corgi', cena: 'coelho' },
-  { nome: 'Ração Whiskas 2,7 kg', chamada: 'Ração seca para gatos', foto: 'whiskas', bicho: 'gato', cena: 'gato' },
-  { nome: 'Sachê Whiskas', chamada: 'Comida molhada e areia também', foto: 'whisache', bicho: 'empe', cena: 'passaro' },
-  { nome: 'Sementes para periquito', chamada: 'Mistura para aves pequenas', foto: 'mistura', bicho: 'periquito', cena: 'cachorro' },
-  { nome: 'Mix Megazoo Calopsita', chamada: 'Sementes e extrusados', foto: 'calopsitamix', bicho: 'calopsita', cena: 'coelho' },
-  { nome: 'Ração Nutrópica Coelho', chamada: 'Comida para coelhos e roedores', foto: 'coelho', bicho: 'lop', cena: 'gato' },
-  { nome: 'Ração Golden Special 15 kg', chamada: 'Golden, Premier e Special Dog', foto: 'golden', bicho: 'rott', cena: 'passaro' }
+  { nome: 'Ração Pedigree Adulto 20 kg', chamada: 'Ração para cães de todo porte', foto: 'pedigree20' },
+  { nome: 'Dentastix', chamada: 'Petiscos, bifinhos e biscoitos', foto: 'dentastix' },
+  { nome: 'Ração Whiskas 2,7 kg', chamada: 'Ração seca para gatos', foto: 'whiskas' },
+  { nome: 'Sachê Whiskas', chamada: 'Comida molhada e areia também', foto: 'whisache' },
+  { nome: 'Sementes para periquito', chamada: 'Mistura para aves pequenas', foto: 'mistura' },
+  { nome: 'Mix Megazoo Calopsita', chamada: 'Sementes e extrusados', foto: 'calopsitamix' },
+  { nome: 'Ração Nutrópica Coelho', chamada: 'Comida para coelhos e roedores', foto: 'coelho' },
+  { nome: 'Ração Golden Special 15 kg', chamada: 'Golden, Premier e Special Dog', foto: 'golden' }
 ];
